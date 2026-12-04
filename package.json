@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "npm run dev --workspace @civicnexus/api",
@@ -23,7 +26,10 @@
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^17.14.0",
     "prettier": "^3.4.2",
-    "typescript": "^5.7.2",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.18.0"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.0"
   }
 }
