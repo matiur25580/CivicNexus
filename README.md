@@ -16,7 +16,7 @@ CivicNexus is a modular urban operations platform connecting city departments, i
 - Hotspot intelligence with configurable radius, time window and risk scoring.
 - Explainable incident priority and response recommendations.
 - Tenant/jurisdiction-scoped sensor registry with one-time 256-bit device credentials, rotation and suspension.
-- Normalized SensorThings-oriented observations with measurement allowlists, timestamp bounds, idempotency and indexed history.
+- Normalized SensorThings-oriented observations with measurement allowlists, timestamp bounds, per-device rate limits, idempotency and indexed history.
 - Authenticated telemetry workspace for device registration and recent observation review.
 - React/TypeScript web foundation and OIDC integration direction.
 

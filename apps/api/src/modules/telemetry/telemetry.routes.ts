@@ -1,4 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
+import { rateLimit } from "express-rate-limit";
+import { Types } from "mongoose";
 import { Router } from "express";
 import type { Request, RequestHandler, Response } from "express";
 import { HttpError } from "../../lib/http-error.js";
@@ -58,6 +60,15 @@ function safeDevice(device: TelemetryDeviceRecord) {
   };
 }
 
+const telemetryIngestRateLimit = rateLimit({
+  windowMs: 60_000,
+  limit: 120,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  keyGenerator: (request) => (request as DeviceRequest).telemetryDevice?._id.toString() ?? request.ip ?? "unknown",
+  handler: (_request, _response, next) => next(new HttpError(429, "TELEMETRY_RATE_LIMITED", "This device has exceeded its observation ingestion rate.")),
+});
+
 const authenticateDevice: RequestHandler = (request, _response, next) => {
   const secret = request.header("x-device-key");
   if (!secret || secret.length < 32 || secret.length > 256) {
@@ -83,7 +94,7 @@ export function createTelemetryRouter() {
   const router = Router();
 
   // Device-to-server ingestion is authenticated with a per-device secret, not a human OIDC session.
-  router.post("/ingest", authenticateDevice, asyncRoute(async (request, response) => {
+  router.post("/ingest", authenticateDevice, telemetryIngestRateLimit, asyncRoute(async (request, response) => {
     const device = (request as DeviceRequest).telemetryDevice;
     if (!device) throw new HttpError(401, "DEVICE_CREDENTIAL_REQUIRED", "A valid device credential is required.");
     const idempotencyKey = request.header("idempotency-key");
@@ -156,12 +167,15 @@ export function createTelemetryRouter() {
     if (!parsed.success) throw new HttpError(400, "INVALID_DEVICE", "The device registration details are invalid.");
     const tenantId = assertJurisdictionAssignment(request.auth!, parsed.data.jurisdictionId, selectedTenantId(request.query.tenantId));
     if (parsed.data.assetId) {
-      const asset = await Asset.findOne({
-        _id: parsed.data.assetId,
-        tenantId,
-        jurisdictionId: parsed.data.jurisdictionId,
-      }).select("_id").lean().exec();
-      if (!asset) throw new HttpError(404, "ASSET_NOT_IN_SCOPE", "The linked asset was not found in the selected tenant and jurisdiction.");
+      if (!/^[a-fA-F0-9]{24}$/.test(parsed.data.assetId)) {
+        throw new HttpError(400, "INVALID_ASSET_ID", "The linked asset identifier must be a valid MongoDB object identifier.");
+      }
+      const assetObjectId = Types.ObjectId.createFromHexString(parsed.data.assetId);
+      const asset = await Asset.findOne({ _id: assetObjectId, tenantId })
+        .select("jurisdictionId").lean().exec();
+      if (!asset || asset.jurisdictionId !== parsed.data.jurisdictionId) {
+        throw new HttpError(404, "ASSET_NOT_IN_SCOPE", "The linked asset was not found in the selected tenant and jurisdiction.");
+      }
     }
     const secret = randomBytes(32).toString("base64url");
     const created = await TelemetryDevice.create({

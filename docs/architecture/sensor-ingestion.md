@@ -40,7 +40,7 @@ Example body:
 
 The adapter maps SensorThings `phenomenonTime`, `result`, Datastream identity, and FeatureOfInterest geometry into this normalized envelope. The device's registered measurement allowlist is enforced. Numeric values are finite and bounded; coordinates use WGS84 longitude/latitude order. Observations older than 30 days or more than five minutes in the future are rejected.
 
-An idempotency key is unique per tenant and device. Repeating the same key and payload returns the original observation as a duplicate; reusing the key with a different payload returns HTTP 409. A unique compound index is the final concurrency guard.
+The ingestion endpoint is limited to 120 requests per minute per authenticated device. The included limiter uses an in-process store; multi-instance production deployments must configure a shared rate-limit store before rollout. An idempotency key is unique per tenant and device. Repeating the same key and payload returns the original observation as a duplicate; reusing the key with a different payload returns HTTP 409. A unique compound index is the final concurrency guard.
 
 ## Management and query API
 
