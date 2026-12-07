@@ -1,5 +1,5 @@
 import type { AuthenticatedPrincipal } from "@civicnexus/contracts";
-import type { FilterQuery } from "mongoose";
+import type { QueryFilter } from "mongoose";
 import { HttpError } from "../../lib/http-error.js";
 
 export function resolveTenantScope(principal: AuthenticatedPrincipal, requestedTenantId?: string): string {
@@ -32,22 +32,22 @@ export function assertJurisdictionAssignment(
 // Wrap caller filters with a mandatory tenant predicate that cannot be replaced by user-supplied conditions.
 export function buildTenantScopedFilter<T>(
   principal: AuthenticatedPrincipal,
-  filter: FilterQuery<T> = {},
+  filter: QueryFilter<T> = {},
   requestedTenantId?: string,
-): FilterQuery<T> {
+): QueryFilter<T> {
   const tenantId = resolveTenantScope(principal, requestedTenantId);
-  return { $and: [filter, { tenantId } as FilterQuery<T>] } as FilterQuery<T>;
+  return { $and: [filter, { tenantId } as QueryFilter<T>] } as QueryFilter<T>;
 }
 
 /** Adds tenant and jurisdiction predicates. Empty assignments fail closed. */
 export function buildJurisdictionScopedFilter<T>(
   principal: AuthenticatedPrincipal,
-  filter: FilterQuery<T> = {},
+  filter: QueryFilter<T> = {},
   requestedTenantId?: string,
-): FilterQuery<T> {
+): QueryFilter<T> {
   const tenantId = resolveTenantScope(principal, requestedTenantId);
   if (principal.role === "platform_admin") {
-    return { $and: [filter, { tenantId } as FilterQuery<T>] } as FilterQuery<T>;
+    return { $and: [filter, { tenantId } as QueryFilter<T>] } as QueryFilter<T>;
   }
   if (principal.jurisdictionIds.length === 0) {
     throw new HttpError(403, "JURISDICTION_SCOPE_REQUIRED", "No jurisdiction assignments are available for this database operation.");
@@ -55,8 +55,8 @@ export function buildJurisdictionScopedFilter<T>(
   return {
     $and: [
       filter,
-      { tenantId } as FilterQuery<T>,
-      { jurisdictionId: { $in: [...principal.jurisdictionIds] } } as FilterQuery<T>,
+      { tenantId } as QueryFilter<T>,
+      { jurisdictionId: { $in: [...principal.jurisdictionIds] } } as QueryFilter<T>,
     ],
-  } as FilterQuery<T>;
+  } as QueryFilter<T>;
 }
