@@ -1,7 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { Router } from "express";
 import type { Request, RequestHandler, Response } from "express";
-import { z } from "zod";
 import { HttpError } from "../../lib/http-error.js";
 import { Asset } from "../assets/asset.model.js";
 import { requireAuthenticated, requirePermission } from "../identity/authorization.js";
