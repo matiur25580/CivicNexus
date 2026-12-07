@@ -12,7 +12,6 @@ import { healthRouter } from "./routes/health.routes.js";
 import { identityRouter } from "./routes/identity.routes.js";
 import { createAssetRouter } from "./modules/assets/asset.routes.js";
 import { createIncidentRouter } from "./modules/incidents/incident.routes.js";
-import { createTelemetryRouter } from "./modules/telemetry/telemetry.routes.js";
 
 export const app = express();
 
@@ -65,7 +64,6 @@ app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/identity", identityRouter);
 app.use("/api/v1/assets", createAssetRouter());
 app.use("/api/v1/incidents", createIncidentRouter());
-app.use("/api/v1/telemetry", createTelemetryRouter());
 app.use((_request, _response, next) => {
   next(new HttpError(404, "NOT_FOUND", "The requested resource was not found."));
 });

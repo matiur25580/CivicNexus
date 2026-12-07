@@ -1,9 +1,10 @@
 import { Activity, ArrowUpRight, Building2, CloudSun, Gauge, LogIn, LogOut, MapPinned, ShieldCheck, Waves } from "lucide-react";
+import { TelemetryWorkspace } from "./TelemetryWorkspace";
 import { useAuth } from "./auth/AuthProvider";
 
 const modules = [
   { icon: MapPinned, title: "City digital twin", description: "A spatial operating picture for critical assets and service zones.", status: "Foundation" },
-  { icon: Activity, title: "Live telemetry", description: "A consistent ingestion path for connected infrastructure signals.", status: "Planned" },
+  { icon: Activity, title: "Live telemetry", description: "A tenant-scoped SensorThings-oriented ingestion path for connected infrastructure signals.", status: "API + workspace" },
   { icon: Gauge, title: "Predictive maintenance", description: "Prioritize interventions using asset condition and operational risk.", status: "Planned" },
   { icon: ShieldCheck, title: "Incident coordination", description: "Coordinate response workflows across city departments.", status: "Planned" },
 ];

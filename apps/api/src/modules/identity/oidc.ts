@@ -1,4 +1,5 @@
 import { createPublicKey, verify as verifySignature } from "node:crypto";
+import type { JsonWebKey } from "node:crypto";
 import type { RequestHandler } from "express";
 import { env } from "../../config/env.js";
 import { HttpError } from "../../lib/http-error.js";
@@ -9,14 +10,7 @@ type JwtClaims = {
   iss?: unknown; aud?: unknown; exp?: unknown; nbf?: unknown; sub?: unknown;
   tenant_id?: unknown;
 };
-type Jwk = {
-  kty: "RSA";
-  kid?: string;
-  use?: string;
-  alg?: string;
-  n: string;
-  e: string;
-};
+type Jwk = JsonWebKey & { kid?: string; use?: string; alg?: string; kty?: string };
 type JwksDocument = { keys?: Jwk[] };
 
 export interface VerifiedIdentity {

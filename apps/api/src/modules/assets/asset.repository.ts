@@ -1,5 +1,5 @@
 import type { AuthenticatedPrincipal } from "@civicnexus/contracts";
-import type { QueryFilter, UpdateQuery } from "mongoose";
+import type { FilterQuery, UpdateQuery } from "mongoose";
 import { HttpError } from "../../lib/http-error.js";
 import {
   assertJurisdictionAssignment,
@@ -16,10 +16,10 @@ import type { AssetCreateInput, AssetListQuery, AssetUpdateInput } from "./asset
 
 export interface AssetPersistence {
   insert(record: AssetRecord): Promise<unknown>;
-  findMany(filter: QueryFilter<AssetRecord>, limit: number): Promise<AssetRecord[]>;
-  findOne(filter: QueryFilter<AssetRecord>): Promise<AssetRecord | null>;
-  updateOne(filter: QueryFilter<AssetRecord>, update: UpdateQuery<AssetRecord>): Promise<AssetRecord | null>;
-  deleteOne(filter: QueryFilter<AssetRecord>): Promise<boolean>;
+  findMany(filter: FilterQuery<AssetRecord>, limit: number): Promise<AssetRecord[]>;
+  findOne(filter: FilterQuery<AssetRecord>): Promise<AssetRecord | null>;
+  updateOne(filter: FilterQuery<AssetRecord>, update: UpdateQuery<AssetRecord>): Promise<AssetRecord | null>;
+  deleteOne(filter: FilterQuery<AssetRecord>): Promise<boolean>;
 }
 
 // Isolate MongoDB operations behind the persistence interface so asset workflows can use a consistent data boundary.
