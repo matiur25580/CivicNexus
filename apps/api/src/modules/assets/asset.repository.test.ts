@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AuthenticatedPrincipal } from "@civicnexus/contracts";
-import type { FilterQuery, UpdateQuery } from "mongoose";
+import type { QueryFilter, UpdateQuery } from "mongoose";
 import { HttpError } from "../../lib/http-error.js";
 import { AssetRepository } from "./asset.repository.js";
 import type { AssetPersistence } from "./asset.repository.js";
@@ -15,9 +15,9 @@ const operator: AuthenticatedPrincipal = {
 
 function createFakePersistence(): {
   store: AssetPersistence;
-  calls: { insert?: AssetRecord; filters: FilterQuery<AssetRecord>[]; update?: UpdateQuery<AssetRecord> };
+  calls: { insert?: AssetRecord; filters: QueryFilter<AssetRecord>[]; update?: UpdateQuery<AssetRecord> };
 } {
-  const calls: { insert?: AssetRecord; filters: FilterQuery<AssetRecord>[]; update?: UpdateQuery<AssetRecord> } = {
+  const calls: { insert?: AssetRecord; filters: QueryFilter<AssetRecord>[]; update?: UpdateQuery<AssetRecord> } = {
     filters: [],
   };
   const store: AssetPersistence = {

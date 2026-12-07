@@ -15,13 +15,16 @@ CivicNexus is a modular urban operations platform connecting city departments, i
 - Incident assignment, severity, status history and auditable timeline.
 - Hotspot intelligence with configurable radius, time window and risk scoring.
 - Explainable incident priority and response recommendations.
+- Tenant/jurisdiction-scoped sensor registry with one-time 256-bit device credentials, rotation and suspension.
+- Normalized SensorThings-oriented observations with measurement allowlists, timestamp bounds, per-device rate limits, idempotency and indexed history.
+- Authenticated telemetry workspace for device registration and recent observation review.
 - React/TypeScript web foundation and OIDC integration direction.
 
-**Scope boundary:** live IoT feeds, city-system integrations, digital-twin simulation and predictive maintenance are product directions, not claims of live deployment.
+**Scope boundary:** the delivered SensorThings-oriented adapter is not a complete OGC SensorThings service or conformance claim. MQTT broker connectivity, live city-system connectors, digital-twin simulation and validated predictive maintenance remain roadmap work.
 
 ## Technology stack
 
-React 18 · TypeScript · Vite · Node.js · Express 5 · MongoDB · Mongoose · Keycloak OIDC · Zod · npm workspaces.
+React 19 · TypeScript · Vite · Node.js · Express 5 · MongoDB · Mongoose · Keycloak OIDC · Zod · npm workspaces.
 
 ## Architecture
 

@@ -1,9 +1,10 @@
 import { Activity, ArrowUpRight, Building2, CloudSun, Gauge, LogIn, LogOut, MapPinned, ShieldCheck, Waves } from "lucide-react";
+import { TelemetryWorkspace } from "./TelemetryWorkspace";
 import { useAuth } from "./auth/AuthProvider";
 
 const modules = [
   { icon: MapPinned, title: "City digital twin", description: "A spatial operating picture for critical assets and service zones.", status: "Foundation" },
-  { icon: Activity, title: "Live telemetry", description: "A consistent ingestion path for connected infrastructure signals.", status: "Planned" },
+  { icon: Activity, title: "Live telemetry", description: "A tenant-scoped SensorThings-oriented ingestion path for connected infrastructure signals.", status: "API + workspace" },
   { icon: Gauge, title: "Predictive maintenance", description: "Prioritize interventions using asset condition and operational risk.", status: "Planned" },
   { icon: ShieldCheck, title: "Incident coordination", description: "Coordinate response workflows across city departments.", status: "Planned" },
 ];
@@ -47,6 +48,7 @@ export default function App() {
     <section className="capabilities" id="capabilities"><div className="section-heading"><div><p className="eyebrow">DESIGNED FOR COMPLEXITY</p><h2>One platform. Connected city systems.</h2></div><p>Purpose-built foundations for the teams responsible for keeping a city moving.</p></div>
       <div className="module-grid">{modules.map((module, index) => { const Icon = module.icon; return <article className="module-card" key={module.title}><div className="module-top"><span className="module-icon"><Icon size={19} /></span><span className="module-index">0{index + 1}</span></div><h3>{module.title}</h3><p>{module.description}</p><div className="module-bottom"><span>{module.status}</span><ArrowUpRight size={15} /></div></article>; })}</div>
     </section>
+    {auth.authenticated && <TelemetryWorkspace canManage={roles.some((role) => ["platform_admin", "tenant_admin", "city_operator"].includes(role))} />}
     <footer className="footer"><span>© 2026 CIVICNEXUS · URBAN INTELLIGENCE</span><span>API FOUNDATION: INITIALIZING · <a href={healthUrl}>HEALTH ENDPOINT</a></span></footer>
   </main>;
 }

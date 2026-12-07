@@ -7,22 +7,22 @@ const ROLE_PERMISSIONS: Record<CivicRole, readonly CivicPermission[]> = {
     "platform:manage", "tenant:manage", "users:manage", "jurisdictions:read",
     "assets:read", "assets:write", "incidents:read", "incidents:write",
     "work_orders:read", "work_orders:write", "analytics:read",
-    "citizen_requests:create", "citizen_requests:read_own",
+    "citizen_requests:create", "citizen_requests:read_own", "telemetry:read", "telemetry:manage",
   ],
   tenant_admin: [
     "tenant:manage", "users:manage", "jurisdictions:read",
     "assets:read", "assets:write", "incidents:read", "incidents:write",
     "work_orders:read", "work_orders:write", "analytics:read",
-    "citizen_requests:read_own",
+    "citizen_requests:read_own", "telemetry:read", "telemetry:manage",
   ],
   city_operator: [
     "jurisdictions:read", "assets:read", "assets:write",
-    "incidents:read", "incidents:write", "work_orders:read", "work_orders:write",
+    "incidents:read", "incidents:write", "work_orders:read", "work_orders:write", "telemetry:read", "telemetry:manage",
   ],
-  analyst: ["jurisdictions:read", "assets:read", "incidents:read", "analytics:read"],
+  analyst: ["jurisdictions:read", "assets:read", "incidents:read", "analytics:read", "telemetry:read"],
   emergency_responder: [
     "jurisdictions:read", "assets:read", "incidents:read", "incidents:write",
-    "work_orders:read", "work_orders:write",
+    "work_orders:read", "work_orders:write", "telemetry:read",
   ],
   citizen: ["citizen_requests:create", "citizen_requests:read_own"],
 };
