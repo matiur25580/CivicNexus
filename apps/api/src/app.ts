@@ -3,6 +3,7 @@ import cors from "cors";
 import express from "express";
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import helmet from "helmet";
+import { rateLimit } from "express-rate-limit";
 import type { ApiError } from "@civicnexus/contracts";
 import { env } from "./config/env.js";
 import { HttpError } from "./lib/http-error.js";
@@ -56,6 +57,12 @@ app.disable("x-powered-by");
 app.use(helmet());
 app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
 app.use(requestContext);
+app.use(rateLimit({
+  windowMs: 60_000,
+  limit: 300,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+}));
 app.use(express.json({ limit: "1mb" }));
 app.use(authenticateOidc);
 app.get("/api/v1", (_request, response) => {
