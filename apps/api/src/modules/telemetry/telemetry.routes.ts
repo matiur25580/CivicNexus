@@ -83,16 +83,21 @@ const authenticateDevice: RequestHandler = (request, _response, next) => {
 
 export function createTelemetryRouter() {
   const router = Router();
-
-  // Device-to-server ingestion is authenticated with a per-device secret, not a human OIDC session.
-  router.post("/ingest", authenticateDevice, rateLimit({
+  router.use(rateLimit({
     windowMs: 60_000,
     limit: 120,
     standardHeaders: "draft-8",
     legacyHeaders: false,
-    keyGenerator: (request) => (request as DeviceRequest).telemetryDevice?._id.toString() ?? request.ip ?? "unknown",
-    handler: (_request, _response, next) => next(new HttpError(429, "TELEMETRY_RATE_LIMITED", "This device has exceeded its observation ingestion rate.")),
-  }), asyncRoute(async (request, response) => {
+    keyGenerator: (request) => {
+      const deviceSecret = request.header("x-device-key");
+      return deviceSecret
+        ? createHash("sha256").update(deviceSecret, "utf8").digest("hex")
+        : request.ip ?? "unknown";
+    },
+  }));
+
+  // Device-to-server ingestion is authenticated with a per-device secret, not a human OIDC session.
+  router.post("/ingest", authenticateDevice, asyncRoute(async (request, response) => {
     const device = (request as DeviceRequest).telemetryDevice;
     if (!device) throw new HttpError(401, "DEVICE_CREDENTIAL_REQUIRED", "A valid device credential is required.");
     const idempotencyKey = request.header("idempotency-key");
