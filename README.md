@@ -24,7 +24,7 @@ CivicNexus is a modular urban operations platform connecting city departments, i
 
 ## Technology stack
 
-React 18 · TypeScript · Vite · Node.js · Express 5 · MongoDB · Mongoose · Keycloak OIDC · Zod · npm workspaces.
+React 19 · TypeScript · Vite · Node.js · Express 5 · MongoDB · Mongoose · Keycloak OIDC · Zod · npm workspaces.
 
 ## Architecture
 
