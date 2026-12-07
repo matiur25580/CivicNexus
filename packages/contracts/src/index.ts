@@ -30,7 +30,9 @@ export type CivicPermission =
   | "work_orders:write"
   | "analytics:read"
   | "citizen_requests:create"
-  | "citizen_requests:read_own";
+  | "citizen_requests:read_own"
+  | "telemetry:read"
+  | "telemetry:manage";
 
 export interface AuthenticatedPrincipal {
   userId: string;
