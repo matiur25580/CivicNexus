@@ -48,6 +48,7 @@ export default function App() {
     <section className="capabilities" id="capabilities"><div className="section-heading"><div><p className="eyebrow">DESIGNED FOR COMPLEXITY</p><h2>One platform. Connected city systems.</h2></div><p>Purpose-built foundations for the teams responsible for keeping a city moving.</p></div>
       <div className="module-grid">{modules.map((module, index) => { const Icon = module.icon; return <article className="module-card" key={module.title}><div className="module-top"><span className="module-icon"><Icon size={19} /></span><span className="module-index">0{index + 1}</span></div><h3>{module.title}</h3><p>{module.description}</p><div className="module-bottom"><span>{module.status}</span><ArrowUpRight size={15} /></div></article>; })}</div>
     </section>
+    {auth.authenticated && <TelemetryWorkspace canManage={roles.some((role) => ["platform_admin", "tenant_admin", "city_operator"].includes(role))} />}
     <footer className="footer"><span>© 2026 CIVICNEXUS · URBAN INTELLIGENCE</span><span>API FOUNDATION: INITIALIZING · <a href={healthUrl}>HEALTH ENDPOINT</a></span></footer>
   </main>;
 }

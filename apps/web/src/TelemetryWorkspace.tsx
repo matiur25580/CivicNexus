@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { Activity, Copy, RefreshCw, RadioTower } from "lucide-react";
 import { apiFetch } from "./auth/api";
 
@@ -68,7 +69,7 @@ export function TelemetryWorkspace({ canManage }: { canManage: boolean }) {
 
   useEffect(() => { void refresh(); }, [refresh]);
 
-  async function registerDevice(event: React.FormEvent<HTMLFormElement>) {
+  async function registerDevice(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSaving(true);
     setError(undefined);

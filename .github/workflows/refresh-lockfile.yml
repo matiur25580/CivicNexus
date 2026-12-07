@@ -1,10 +1,38 @@
-name: Refresh npm lockfile
+name: Refresh workspace lockfile
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - feat/milestone-3-sensorthings-telemetry-ingestion
+    paths:
+      - .github/workflows/refresh-lockfile.yml
 permissions:
   contents: write
+concurrency:
+  group: refresh-lockfile-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  lockfile:
+  refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - run: echo "Lockfile is maintained with npm ci validation."
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Regenerate lockfile from workspace manifests
+        run: npm install --package-lock-only --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+      - name: Commit synchronized lockfile
+        shell: bash
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Lockfile is already synchronized."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore: synchronize npm workspace lockfile"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
