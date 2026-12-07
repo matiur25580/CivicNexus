@@ -15,9 +15,9 @@ const operator: AuthenticatedPrincipal = {
 
 function createFakePersistence(): {
   store: AssetPersistence;
-  calls: { insert?: AssetRecord; filters: FilterQuery<AssetRecord>[]; update?: UpdateQuery<AssetRecord> };
+  calls: { insert?: AssetRecord; filters: QueryFilter<AssetRecord>[]; update?: UpdateQuery<AssetRecord> };
 } {
-  const calls: { insert?: AssetRecord; filters: FilterQuery<AssetRecord>[]; update?: UpdateQuery<AssetRecord> } = {
+  const calls: { insert?: AssetRecord; filters: QueryFilter<AssetRecord>[]; update?: UpdateQuery<AssetRecord> } = {
     filters: [],
   };
   const store: AssetPersistence = {

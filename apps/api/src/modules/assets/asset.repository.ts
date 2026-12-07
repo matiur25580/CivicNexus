@@ -77,7 +77,7 @@ export class AssetRepository {
     const parsed: AssetListQuery = parseInput(assetListQuerySchema.safeParse(query));
     const filter = buildJurisdictionScopedFilter<AssetRecord>(
       principal,
-      { status: parsed.status, category: parsed.category },
+      { ...(parsed.status ? { status: parsed.status } : {}), ...(parsed.category ? { category: parsed.category } : {}) },
       requestedTenantId,
     );
     return this.persistence.findMany(filter, parsed.limit);
